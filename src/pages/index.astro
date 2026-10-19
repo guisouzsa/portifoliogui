@@ -1,51 +1,10 @@
 ---
 import OrbitalMark from '../components/OrbitalMark.astro';
+import CertificateArchive from '../components/CertificateArchive.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TechnologyExplorer from '../components/TechnologyExplorer.astro';
+import { projects } from '../data/projects';
 import '../styles/global.css';
-
-const certificates = [
-	{
-		title: 'AWS Academy Graduate - Cloud Foundations - Training Badge',
-		issuer: 'AWS Academy',
-		date: 'Data não indicada no documento',
-		file: '/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20260719-8-x9gkez.pdf',
-		format: 'PDF',
-	},
-	{
-		title: 'Assets, Threats, and Vulnerabilities',
-		issuer: 'Google / Coursera',
-		date: '15 jun. 2026',
-		file: '/assetsthreatandvulnerabilities.jpeg',
-		verification: 'https://coursera.org/verify/AHB018RKPMN2',
-	},
-	{
-		title: 'Connect and Protect: Networks and Network Security',
-		issuer: 'Google / Coursera',
-		date: '3 jun. 2026',
-		file: '/connectandprotec_networksandnetworksecurity.jpeg',
-		verification: 'https://coursera.org/verify/OKG239JEBICM',
-	},
-	{
-		title: 'Foundations of Cybersecurity',
-		issuer: 'Google / Coursera',
-		date: '3 jun. 2026',
-		file: '/foundationsofcybersecuruty.jpeg',
-		verification: 'https://coursera.org/verify/324M8WEHWJGC',
-	},
-	{
-		title: 'Play It Safe: Manage Security Risks',
-		issuer: 'Google / Coursera',
-		date: '3 jun. 2026',
-		file: '/playitsafe_manage%20securityrisks.jpeg',
-		verification: 'https://coursera.org/verify/M5DOOB5SHAJ8',
-	},
-	{
-		title: 'Tools of the Trade: Linux and SQL',
-		issuer: 'Google / Coursera',
-		date: '3 jun. 2026',
-		file: '/Tolsofthetradelinuxandsql.jpeg',
-		verification: 'https://coursera.org/verify/Z00CV55WPSBK',
-	},
-];
 ---
 
 <html lang="pt-BR">
@@ -104,7 +63,7 @@ const certificates = [
 						<span class="area-row__number">01</span><span class="area-row__name">Sobre</span><span class="area-row__state">PERCURSO</span><span class="area-row__arrow" aria-hidden="true">↘</span>
 					</a>
 					<a class="area-row" href="#tecnologias" data-reveal>
-						<span class="area-row__number">02</span><span class="area-row__name">Tecnologias</span><span class="area-row__state">EM CONTEXTO</span><span class="area-row__arrow" aria-hidden="true">↘</span>
+						<span class="area-row__number">02</span><span class="area-row__name">Stack</span><span class="area-row__state">EM CONTEXTO</span><span class="area-row__arrow" aria-hidden="true">↘</span>
 					</a>
 					<a class="area-row" href="#projetos" data-reveal>
 						<span class="area-row__number">03</span><span class="area-row__name">Projetos</span><span class="area-row__state">TRABALHOS</span><span class="area-row__arrow" aria-hidden="true">↘</span>
@@ -124,80 +83,65 @@ const certificates = [
 					<h2 id="about-title">ENTRE A<br />IDEIA E O SISTEMA.</h2>
 				</header>
 				<div class="about-copy" data-reveal>
-					<p class="about-copy__lead">Sou Guilherme Rodrigues de Souza, desenvolvedor Full Stack iniciante.</p>
-					<p>Estudo Técnico em Desenvolvimento de Sistemas na EEEP Jeová Costa Lima. Meu foco é desenvolver sistemas funcionais, combinando interfaces, lógica e estrutura das aplicações.</p>
-					<p class="about-copy__note">Este portfólio acompanha um percurso de aprendizagem contínua.</p>
+					<p class="about-copy__lead">Sistemas funcionais começam quando interface, lógica e estrutura trabalham juntas.</p>
+					<p>Sou Guilherme Rodrigues de Souza, desenvolvedor Full Stack iniciante e estudante do curso Técnico em Desenvolvimento de Sistemas na EEEP Jeová Costa Lima.</p>
+					<p class="about-copy__note">A fotografia pessoal será adicionada quando for fornecida.</p>
+					<div class="portrait-placeholder" aria-label="Área reservada para uma futura fotografia pessoal">
+						<span>RETRATO<br />A ADICIONAR</span><span aria-hidden="true">GRS / 01</span>
+					</div>
 				</div>
 			</section>
 
 			<section class="content-section content-section--technologies" id="tecnologias" aria-labelledby="technologies-title">
 				<header class="section-heading" data-reveal>
-					<p class="eyebrow">02 <span>—</span> TECNOLOGIAS</p>
+					<p class="eyebrow">02 <span>—</span> STACK</p>
 					<h2 id="technologies-title">FERRAMENTAS<br />EM CONTEXTO.</h2>
-					<p class="section-intro">A lista será preenchida quando as tecnologias e a experiência com cada uma forem confirmadas.</p>
+					<p class="section-intro">Interfaces, lógica e dados: ferramentas agrupadas pela função que podem cumprir num sistema.</p>
 				</header>
-				<dl class="technology-list" data-reveal>
-					<div class="technology-row"><dt>DOMINADAS</dt><dd>A confirmar</dd><span aria-hidden="true">01</span></div>
-					<div class="technology-row"><dt>USADAS EM PROJETOS</dt><dd>A confirmar</dd><span aria-hidden="true">02</span></div>
-					<div class="technology-row"><dt>EM APRENDIZAGEM</dt><dd>A confirmar</dd><span aria-hidden="true">03</span></div>
-				</dl>
+				<TechnologyExplorer />
 			</section>
 
 			<section class="content-section content-section--projects" id="projetos" aria-labelledby="projects-title">
 				<header class="section-heading" data-reveal>
 					<p class="eyebrow">03 <span>—</span> PROJETOS</p>
 					<h2 id="projects-title">TRABALHO<br />EM PRIMEIRO PLANO.</h2>
+					<p class="section-intro">Um projeto de equipa em destaque. A contribuição individual será confirmada.</p>
 				</header>
-				<div class="empty-editorial" data-reveal>
-					<span class="empty-editorial__index">REGISTO 001 <span>／</span> EM ABERTO</span>
-					<p>Nenhum projeto foi partilhado ainda. Quando houver trabalhos, cada registo poderá incluir contexto, imagem, tecnologias e links verificáveis.</p>
-					<a href="#contacto">IR PARA CONTACTO <span aria-hidden="true">↘</span></a>
+				<div class="project-gallery">
+					{projects.map((project, index) => (
+						<a class="project-feature" href={`/projetos/${project.slug}/`} data-reveal>
+							<figure class="project-feature__image">
+								<img src={project.image} alt="Captura do painel de notícias da plataforma Votus" width="1902" height="941" loading="lazy" decoding="async" />
+								<span class="project-feature__open" aria-hidden="true">EXPLORAR <span>↗</span></span>
+							</figure>
+							<div class="project-feature__meta">
+								<p class="project-feature__index">PROJETO 0{index + 1} <span>／</span> CEARÁ CIENTÍFICO 2026</p>
+								<h3>{project.title}</h3>
+								<p>{project.shortDescription}</p>
+							</div>
+						</a>
+					))}
 				</div>
 			</section>
 
-			<section class="content-section content-section--certificates" id="certificados" aria-labelledby="certificates-title">
-				<header class="section-heading" data-reveal>
-					<p class="eyebrow">04 <span>—</span> ARQUIVO</p>
-					<h2 id="certificates-title">APRENDIZADO<br />DOCUMENTADO.</h2>
-				</header>
-				<ol class="certificate-archive" aria-label="Certificados disponíveis">
-					{certificates.map((certificate, index) => (
-						<li class="certificate-entry" data-reveal>
-							<a class="certificate-preview" href={certificate.file} target="_blank" rel="noreferrer" aria-label={`Abrir documento: ${certificate.title}`}>
-								{certificate.format ? (
-									<span class="certificate-file" aria-hidden="true">{certificate.format}</span>
-								) : (
-									<img src={certificate.file} alt={`Certificado: ${certificate.title}`} loading="lazy" decoding="async" />
-								)}
-							</a>
-							<div class="certificate-details">
-								<p class="certificate-number">DOC. {String(index + 1).padStart(2, '0')} <span>／</span> CERTIFICADO</p>
-								<h3>{certificate.title}</h3>
-								<p>{certificate.issuer} <span aria-hidden="true">·</span> {certificate.date}</p>
-							</div>
-							<div class="certificate-actions">
-								<a href={certificate.file} target="_blank" rel="noreferrer">ABRIR DOCUMENTO <span aria-hidden="true">↗</span></a>
-								{certificate.verification && (
-									<a href={certificate.verification} target="_blank" rel="noreferrer">VERIFICAR <span aria-hidden="true">↗</span></a>
-								)}
-							</div>
-						</li>
-					))}
-				</ol>
-			</section>
+			<CertificateArchive />
 
 			<section class="content-section content-section--contact" id="contacto" aria-labelledby="contact-title">
-				<header class="section-heading" data-reveal>
-					<p class="eyebrow">05 <span>—</span> CONTACTO</p>
-					<h2 id="contact-title">CONVERSAS<br />COMEÇAM AQUI.</h2>
-				</header>
-				<div class="contact-copy" data-reveal>
-					<p>Uma conversa pode começar por qualquer um destes canais.</p>
+				<div class="contact-information" data-reveal>
+					<header class="section-heading">
+						<p class="eyebrow">05 <span>—</span> CONTACTO</p>
+						<h2 id="contact-title">CONVERSAS<br />COMEÇAM AQUI.</h2>
+						<p class="section-intro">Escolhe um canal direto ou deixa a mensagem preparada no formulário.</p>
+					</header>
+					<div class="contact-copy">
 					<div class="contact-links" aria-label="Canais de contacto">
-						<a href="mailto:guilherme.souza103@gmail.com">guilherme.souza103@gmail.com <span aria-hidden="true">↗</span></a>
-						<a href="https://github.com/guisouzsa" target="_blank" rel="noreferrer">github.com/guisouzsa <span aria-hidden="true">↗</span></a>
+						<a href="mailto:guilhermerodriguessouzsa@gmail.com"><span>EMAIL</span><span>guilhermerodriguessouzsa@gmail.com</span><span aria-hidden="true">↗</span></a>
+						<a href="https://instagram.com/guilhermesouzsa" target="_blank" rel="noreferrer"><span>INSTAGRAM</span><span>@guilhermesouzsa</span><span aria-hidden="true">↗</span></a>
+						<a href="https://linkedin.com/in/guilherme-rodrigues-9487a4417" target="_blank" rel="noreferrer"><span>LINKEDIN</span><span>Guilherme Rodrigues</span><span aria-hidden="true">↗</span></a>
+					</div>
 					</div>
 				</div>
+				<ContactForm />
 			</section>
 		</main>
 
@@ -208,3 +152,7 @@ const certificates = [
 		</footer>
 	</body>
 </html>
+
+<script>
+	import '../scripts/reveal-interaction';
+</script>

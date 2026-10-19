@@ -11,17 +11,7 @@ if (button && shape && stateNumber && stateName) {
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	let activeState = 0;
 
-	const context = gsap.context(() => {
-		if (!reducedMotion.matches) {
-			gsap.from('[data-reveal]', {
-				y: 16,
-				autoAlpha: 0,
-				duration: 0.7,
-				stagger: 0.09,
-				ease: 'power2.out',
-			});
-		}
-	});
+	const context = gsap.context(() => {});
 
 	const changeState = () => {
 		activeState = (activeState + 1) % states.length;

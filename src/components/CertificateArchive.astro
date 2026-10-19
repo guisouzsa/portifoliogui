@@ -1,0 +1,72 @@
+---
+import { certificates } from '../data/certificates';
+---
+
+<section class="certificate-section" id="certificados" aria-labelledby="certificates-title">
+	<header class="certificate-heading" data-reveal>
+		<p class="eyebrow">04 <span>—</span> ARQUIVO DOCUMENTAL</p>
+		<h2 id="certificates-title">APRENDIZADO<br />COMPROVADO.</h2>
+		<p>Certificados com documento original e verificação, quando disponível.</p>
+	</header>
+	<div class="certificate-archive__body">
+		<p class="certificate-archive__count"><span>{String(certificates.length).padStart(2, '0')}</span> DOCUMENTOS</p>
+		<ol class="certificate-archive" aria-label="Certificados disponíveis">
+			{certificates.map((certificate, index) => (
+				<li class:list={['certificate-entry', { 'certificate-entry--document': certificate.format }]} data-reveal>
+					<button
+						type="button"
+						class="certificate-preview"
+						data-certificate-trigger
+						data-title={certificate.title}
+						data-issuer={certificate.issuer}
+						data-date={certificate.date}
+						data-file={certificate.file}
+						data-format={certificate.format ?? 'image'}
+						data-verification={certificate.verification ?? ''}
+						aria-haspopup="dialog"
+						aria-controls="certificate-dialog"
+						aria-label={`Ampliar certificado: ${certificate.title}`}
+					>
+						{certificate.format ? (
+							<span class="certificate-file" aria-hidden="true"><b>AWS</b><span>DOCUMENTO PDF</span></span>
+						) : (
+							<img src={certificate.file} alt="" width="1772" height="928" loading="lazy" decoding="async" />
+						)}
+						<span class="certificate-preview__open" aria-hidden="true">AMPLIAR ↗</span>
+					</button>
+					<div class="certificate-details">
+						<p class="certificate-number">DOC. {String(index + 1).padStart(2, '0')} <span>／</span> {certificate.issuer}</p>
+						<h3>{certificate.title}</h3>
+						<p>{certificate.date}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</div>
+
+	<dialog class="certificate-dialog" data-certificate-dialog aria-labelledby="certificate-dialog-title">
+		<div class="certificate-dialog__panel">
+			<header class="certificate-dialog__header">
+				<div>
+					<p class="eyebrow">ARQUIVO <span>／</span> DOCUMENTO</p>
+					<h3 id="certificate-dialog-title" data-dialog-title></h3>
+					<p data-dialog-meta></p>
+				</div>
+				<button type="button" class="certificate-dialog__close" data-dialog-close aria-label="Fechar certificado">×</button>
+			</header>
+			<div class="certificate-dialog__document">
+				<img data-dialog-image alt="" hidden />
+				<iframe data-dialog-frame title="Documento PDF do certificado" hidden></iframe>
+			</div>
+			<footer class="certificate-dialog__actions">
+				<a data-dialog-file target="_blank" rel="noreferrer">ABRIR DOCUMENTO <span aria-hidden="true">↗</span></a>
+				<a data-dialog-verification target="_blank" rel="noreferrer" hidden>VERIFICAR CERTIFICADO <span aria-hidden="true">↗</span></a>
+			</footer>
+		</div>
+	</dialog>
+</section>
+
+<script>
+	import '../scripts/certificate-dialog';
+	import '../scripts/reveal-interaction';
+</script>

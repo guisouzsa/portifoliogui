@@ -1,0 +1,55 @@
+---
+import { technologyGroups } from '../data/technologies';
+
+const initialGroup = technologyGroups[0];
+const initialTechnology = initialGroup.technologies[0];
+const technologyCount = technologyGroups.reduce((total, group) => total + group.technologies.length, 0);
+---
+
+<div class="technology-explorer" data-technology-explorer>
+	<div class="technology-explorer__controls" role="group" aria-label="Grupos de tecnologias">
+		{technologyGroups.map((group, index) => (
+			<button
+				type="button"
+				class="technology-tab"
+				data-technology-option={group.id}
+				aria-pressed={index === 0 ? 'true' : 'false'}
+			>
+				<span class="technology-tab__number">0{index + 1}</span>
+				<span>{group.label}</span>
+			</button>
+		))}
+	</div>
+	<p class="technology-explorer__note">{String(technologyCount).padStart(2, '0')} TECNOLOGIAS <span>／</span> ORGANIZADAS PELA SUA FUNÇÃO, SEM NÍVEIS DE PROFICIÊNCIA.</p>
+	<div class="technology-explorer__content" data-technology-content>
+		<ul class="technology-explorer__list" data-technology-list aria-label={`Tecnologias de ${initialGroup.label}`}>
+			{initialGroup.technologies.map((technology, index) => (
+				<li>
+					<button
+						type="button"
+						class="technology-item"
+						data-technology-item
+						data-technology-name={technology.name}
+						data-technology-kind={technology.kind}
+						data-technology-copy={technology.description}
+						aria-pressed={index === 0 ? 'true' : 'false'}
+					>
+						<span class="technology-item__index">{String(index + 1).padStart(2, '0')}</span>
+						<span class="technology-item__name">{technology.name}</span>
+						<span class="technology-item__kind">{technology.kind}</span>
+					</button>
+				</li>
+			))}
+		</ul>
+		<aside class="technology-detail" aria-live="polite" aria-atomic="true" aria-label="Descrição da tecnologia selecionada">
+			<p class="technology-detail__kind" data-technology-kind-output>{initialTechnology.kind}</p>
+			<h3 data-technology-title>{initialTechnology.name}</h3>
+			<p data-technology-description>{initialTechnology.description}</p>
+		</aside>
+	</div>
+</div>
+
+<script>
+	import '../scripts/technology-explorer';
+	import '../scripts/reveal-interaction';
+</script>

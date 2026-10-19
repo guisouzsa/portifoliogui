@@ -1,0 +1,116 @@
+---
+import type { Project } from '../data/projects';
+import SiteLayout from './SiteLayout.astro';
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<SiteLayout title={`${project.title} — Guilherme Rodrigues de Souza`} description={project.shortDescription}>
+	<article class="project-page">
+		<header class="project-intro">
+			<a class="project-back" href="/#projetos"><span aria-hidden="true">←</span> VOLTAR AOS PROJETOS</a>
+			<p class="eyebrow">PROJETO DE EQUIPA <span>／</span> CEARÁ CIENTÍFICO 2026</p>
+			<h1>{project.title}<span>.</span></h1>
+			<p class="project-intro__summary">{project.shortDescription}</p>
+		</header>
+
+		<figure class="project-cover">
+			<img src={project.image} alt="Captura do painel de notícias da plataforma Votus" width="1902" height="941" fetchpriority="high" />
+			<figcaption>CAPTURA DO PAINEL DE NOTÍCIAS <span>／</span> VOTUS</figcaption>
+		</figure>
+
+		<section class="project-description" aria-labelledby="project-context-title">
+			<p class="eyebrow">CONTEXTO <span>／</span> 01</p>
+			<h2 id="project-context-title">Informação política mais próxima de quem participa.</h2>
+			<div>
+				<p>{project.description}</p>
+				<p class="project-team-note">{project.contributionNote}</p>
+			</div>
+		</section>
+
+		<section class="project-features" aria-labelledby="project-features-title">
+			<header class="section-heading">
+				<p class="eyebrow">PLATAFORMA <span>／</span> 02</p>
+				<h2 id="project-features-title">TRÊS FORMAS<br />DE PARTICIPAR.</h2>
+			</header>
+			<div class="feature-groups">
+				{project.features.map((group, index) => (
+					<section class="feature-group">
+						<p class="feature-group__number">0{index + 1} <span>／</span> ÁREA</p>
+						<h3>{group.title}</h3>
+						<ul>
+							{group.items.map((item) => <li>{item}</li>)}
+						</ul>
+					</section>
+				))}
+			</div>
+		</section>
+
+		<section class="project-architecture" aria-labelledby="architecture-title">
+			<header class="section-heading">
+				<p class="eyebrow">ARQUITETURA <span>／</span> 03</p>
+				<h2 id="architecture-title">DOIS PROJETOS.<br />UMA API.</h2>
+			</header>
+			<div class="architecture-flow">
+				<section class="architecture-node architecture-node--frontend" aria-labelledby="frontend-title">
+					<p class="architecture-node__label">APLICAÇÃO WEB</p>
+					<h3 id="frontend-title">{project.architecture.frontend.title}</h3>
+					<p>{project.architecture.frontend.description}</p>
+					<ul>
+						{project.architecture.frontend.technologies.map((technology) => <li>{technology}</li>)}
+					</ul>
+				</section>
+				<div class="architecture-connector" aria-label="Comunicação HTTP">
+					<span>HTTP</span><span aria-hidden="true">→</span>
+				</div>
+				<section class="architecture-node architecture-node--backend" aria-labelledby="backend-title">
+					<p class="architecture-node__label">API E DADOS</p>
+					<h3 id="backend-title">{project.architecture.backend.title}</h3>
+					<p>{project.architecture.backend.description}</p>
+					<ul>
+						{project.architecture.backend.technologies.map((technology) => <li>{technology}</li>)}
+					</ul>
+				</section>
+			</div>
+			<p class="architecture-note">Frontend e backend podem ser desenvolvidos e publicados independentemente.</p>
+		</section>
+
+		{project.video && (
+			<section class="project-video" aria-labelledby="video-title">
+				<header class="section-heading">
+					<p class="eyebrow">DEMONSTRAÇÃO <span>／</span> 04</p>
+					<h2 id="video-title">VER EM<br />MOVIMENTO.</h2>
+				</header>
+				<div class="project-video__content">
+					<video controls preload="none" poster={project.image} width="1280" height="720">
+						<source src={project.video} type="video/mp4" />
+						O navegador não conseguiu reproduzir este vídeo. <a href={project.video}>Abrir o ficheiro de vídeo</a>.
+					</video>
+					<p>{project.videoNote}</p>
+				</div>
+			</section>
+		)}
+
+		<section class="project-links" aria-labelledby="project-links-title">
+			<header class="section-heading">
+				<p class="eyebrow">RECURSOS <span>／</span> 05</p>
+				<h2 id="project-links-title">CONTINUAR<br />A EXPLORAÇÃO.</h2>
+			</header>
+			<nav class="project-link-list" aria-label="Links do projeto Votus">
+				{project.links.map((link) => (
+					<a href={link.href} target="_blank" rel="noreferrer">
+						<span>{link.label}</span><span aria-hidden="true">↗</span>
+					</a>
+				))}
+			</nav>
+		</section>
+	</article>
+</SiteLayout>
+
+<script>
+	import '../scripts/reveal-interaction';
+</script>

@@ -1,0 +1,33 @@
+---
+const endpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
+---
+
+<form class="contact-form" data-contact-form data-endpoint={endpoint}>
+	<p class="contact-form__eyebrow">ESCREVER UMA MENSAGEM <span>／</span> 02</p>
+	<div class="contact-form__field">
+		<label for="contact-name">Nome</label>
+		<input id="contact-name" name="name" autocomplete="name" required />
+	</div>
+	<div class="contact-form__field">
+		<label for="contact-email">Email</label>
+		<input id="contact-email" name="email" type="email" autocomplete="email" required />
+	</div>
+	<div class="contact-form__field">
+		<label for="contact-subject">Assunto <span>OPCIONAL</span></label>
+		<input id="contact-subject" name="_subject" />
+	</div>
+	<div class="contact-form__field">
+		<label for="contact-message">Mensagem</label>
+		<textarea id="contact-message" name="message" rows="4" required></textarea>
+	</div>
+	<div class="contact-form__submit">
+		<button type="submit" disabled={!endpoint} data-contact-submit>ENVIAR MENSAGEM <span aria-hidden="true">↗</span></button>
+		<p data-contact-status aria-live="polite" role="status">
+			{endpoint ? 'O envio só será confirmado após resposta do serviço.' : 'Envio pendente: é necessário configurar o endpoint público do Formspree.'}
+		</p>
+	</div>
+</form>
+
+<script>
+	import '../scripts/contact-form';
+</script>
