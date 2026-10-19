@@ -1,0 +1,26 @@
+<button
+	type="button"
+	class="artifact-button"
+	data-artifact-button
+	aria-label="Mudar o estado do objeto gráfico"
+	aria-controls="artifact-state"
+	title="Mudar o estado do objeto"
+>
+	<span class="artifact-button__stage" aria-hidden="true">
+		<span class="artifact-shape" data-artifact-shape>
+			<span class="artifact-shape__face artifact-shape__face--one"></span>
+			<span class="artifact-shape__face artifact-shape__face--two"></span>
+			<span class="artifact-shape__face artifact-shape__three"></span>
+			<span class="artifact-shape__center">01</span>
+		</span>
+		<span class="artifact-ring artifact-ring--one"></span>
+		<span class="artifact-ring artifact-ring--two"></span>
+		<span class="artifact-crosshair artifact-crosshair--one"></span>
+		<span class="artifact-crosshair artifact-crosshair--two"></span>
+	</span>
+	<span class="artifact-button__label">ALTERAR ESTADO <span aria-hidden="true">↗</span></span>
+</button>
+
+<script>
+	import '../scripts/home-interaction';
+</script>
