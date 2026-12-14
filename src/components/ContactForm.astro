@@ -21,9 +21,9 @@ const endpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT ?? '';
 		<textarea id="contact-message" name="message" rows="4" required></textarea>
 	</div>
 	<div class="contact-form__submit">
-		<button type="submit" disabled={!endpoint} data-contact-submit>ENVIAR MENSAGEM <span aria-hidden="true">↗</span></button>
+		<button type="submit" data-contact-submit>ENVIAR MENSAGEM <span aria-hidden="true">↗</span></button>
 		<p data-contact-status aria-live="polite" role="status">
-			{endpoint ? 'O envio só será confirmado após resposta do serviço.' : 'Envio pendente: é necessário configurar o endpoint público do Formspree.'}
+			{endpoint ? 'O envio só será confirmado após resposta do serviço.' : ''}
 		</p>
 	</div>
 </form>

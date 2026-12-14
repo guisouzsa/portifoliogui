@@ -42,12 +42,12 @@ import '../styles/global.css';
 				<div class="hero__artifact" data-reveal>
 					<div class="artifact-caption" aria-hidden="true">
 						<span>OBJETO DE ESTUDO</span>
-						<span>FIG. 01 — INTERATIVO</span>
+						<span>FIG. 01 — ARRASTE PARA GIRAR</span>
 					</div>
 					<OrbitalMark />
 					<div class="artifact-foot" id="artifact-state" role="status" aria-live="polite" aria-atomic="true">
-						<span>ESTADO <b data-state-number>01</b> / 03</span>
-						<span data-state-name>ORIGEM</span>
+						<span>FICHEIRO <b data-state-number>01</b> / 03</span>
+						<span data-state-name>PERFIL.TS</span>
 					</div>
 				</div>
 			</section>
@@ -105,17 +105,23 @@ import '../styles/global.css';
 				<header class="section-heading" data-reveal>
 					<p class="eyebrow">03 <span>—</span> PROJETOS</p>
 					<h2 id="projects-title">TRABALHO<br />EM PRIMEIRO PLANO.</h2>
-					<p class="section-intro">Um projeto de equipa em destaque. A contribuição individual será confirmada.</p>
+					<p class="section-intro">Sistemas, aplicativos e páginas: de projetos de equipa a trabalho para cliente.</p>
 				</header>
 				<div class="project-gallery">
 					{projects.map((project, index) => (
 						<a class="project-feature" href={`/projetos/${project.slug}/`} data-reveal>
 							<figure class="project-feature__image">
-								<img src={project.image} alt="Captura do painel de notícias da plataforma Votus" width="1902" height="941" loading="lazy" decoding="async" />
+								{project.video ? (
+									<video data-inview-video muted loop playsinline preload="none" poster={project.image} aria-label={`Vídeo de demonstração do projeto ${project.title}`}>
+										<source src={project.video} type="video/mp4" />
+									</video>
+								) : (
+									<img src={project.image} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} loading="lazy" decoding="async" />
+								)}
 								<span class="project-feature__open" aria-hidden="true">EXPLORAR <span>↗</span></span>
 							</figure>
 							<div class="project-feature__meta">
-								<p class="project-feature__index">PROJETO 0{index + 1} <span>／</span> CEARÁ CIENTÍFICO 2026</p>
+								<p class="project-feature__index">PROJETO 0{index + 1} <span>／</span> {project.context}</p>
 								<h3>{project.title}</h3>
 								<p>{project.shortDescription}</p>
 							</div>
@@ -155,4 +161,5 @@ import '../styles/global.css';
 
 <script>
 	import '../scripts/reveal-interaction';
+	import '../scripts/inview-video';
 </script>

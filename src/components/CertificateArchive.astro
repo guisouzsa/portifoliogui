@@ -27,10 +27,10 @@ import { certificates } from '../data/certificates';
 						aria-controls="certificate-dialog"
 						aria-label={`Ampliar certificado: ${certificate.title}`}
 					>
-						{certificate.format ? (
+						{certificate.format && !certificate.preview ? (
 							<span class="certificate-file" aria-hidden="true"><b>AWS</b><span>DOCUMENTO PDF</span></span>
 						) : (
-							<img src={certificate.file} alt="" width="1772" height="928" loading="lazy" decoding="async" />
+							<img src={certificate.preview ?? certificate.file} alt="" width="1772" height="928" loading="lazy" decoding="async" />
 						)}
 						<span class="certificate-preview__open" aria-hidden="true">AMPLIAR ↗</span>
 					</button>

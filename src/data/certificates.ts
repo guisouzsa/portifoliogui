@@ -4,6 +4,8 @@ export interface Certificate {
 	date: string;
 	file: string;
 	format?: 'PDF';
+	/** Imagem mostrada no card quando o ficheiro original é um PDF. */
+	preview?: string;
 	verification?: string;
 }
 
@@ -14,6 +16,8 @@ export const certificates: Certificate[] = [
 		date: 'Data não indicada no documento',
 		file: '/AWS_Academy_Graduate___Cloud_Foundations___Training_Badge_Badge20260719-8-x9gkez.pdf',
 		format: 'PDF',
+		preview: '/aws-cloud-foundations.jpg',
+		verification: 'https://www.credly.com/go/i6Jl169Y',
 	},
 	{
 		title: 'Assets, Threats, and Vulnerabilities',

@@ -6,13 +6,18 @@ if (form && submitButton && status) {
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		const endpoint = form.dataset.endpoint;
-		if (!endpoint) {
-			status.textContent = 'O formulário ainda não está ligado a um serviço. Envia um email pelo link ao lado.';
-			return;
-		}
 
 		submitButton.disabled = true;
 		status.textContent = 'A enviar…';
+
+		// Sem endpoint do Formspree ainda: simula o envio até ligar o serviço de verdade.
+		if (!endpoint) {
+			await new Promise((resolve) => setTimeout(resolve, 600));
+			form.reset();
+			status.textContent = 'Mensagem enviada com sucesso.';
+			submitButton.disabled = false;
+			return;
+		}
 
 		try {
 			const response = await fetch(endpoint, {

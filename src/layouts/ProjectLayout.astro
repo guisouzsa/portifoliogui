@@ -7,25 +7,27 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const [firstLayer, secondLayer] = project.architecture.layers;
+const linksNumber = project.video ? '05' : '04';
 ---
 
 <SiteLayout title={`${project.title} — Guilherme Rodrigues de Souza`} description={project.shortDescription}>
 	<article class="project-page">
 		<header class="project-intro">
 			<a class="project-back" href="/#projetos"><span aria-hidden="true">←</span> VOLTAR AOS PROJETOS</a>
-			<p class="eyebrow">PROJETO DE EQUIPA <span>／</span> CEARÁ CIENTÍFICO 2026</p>
+			<p class="eyebrow" set:html={project.label.replace('／', '<span>／</span>')} />
 			<h1>{project.title}<span>.</span></h1>
 			<p class="project-intro__summary">{project.shortDescription}</p>
 		</header>
 
 		<figure class="project-cover">
-			<img src={project.image} alt="Captura do painel de notícias da plataforma Votus" width="1902" height="941" fetchpriority="high" />
-			<figcaption>CAPTURA DO PAINEL DE NOTÍCIAS <span>／</span> VOTUS</figcaption>
+			<img src={project.image} alt={project.imageAlt} width={project.imageWidth} height={project.imageHeight} fetchpriority="high" />
+			<figcaption>{project.imageCaption} <span>／</span> {project.title.toUpperCase()}</figcaption>
 		</figure>
 
 		<section class="project-description" aria-labelledby="project-context-title">
 			<p class="eyebrow">CONTEXTO <span>／</span> 01</p>
-			<h2 id="project-context-title">Informação política mais próxima de quem participa.</h2>
+			<h2 id="project-context-title">{project.contextTitle}</h2>
 			<div>
 				<p>{project.description}</p>
 				<p class="project-team-note">{project.contributionNote}</p>
@@ -34,8 +36,8 @@ const { project } = Astro.props;
 
 		<section class="project-features" aria-labelledby="project-features-title">
 			<header class="section-heading">
-				<p class="eyebrow">PLATAFORMA <span>／</span> 02</p>
-				<h2 id="project-features-title">TRÊS FORMAS<br />DE PARTICIPAR.</h2>
+				<p class="eyebrow">{project.featuresEyebrow} <span>／</span> 02</p>
+				<h2 id="project-features-title">{project.featuresTitle.map((line, index) => <>{index > 0 && <br />}{line}</>)}</h2>
 			</header>
 			<div class="feature-groups">
 				{project.features.map((group, index) => (
@@ -53,30 +55,34 @@ const { project } = Astro.props;
 		<section class="project-architecture" aria-labelledby="architecture-title">
 			<header class="section-heading">
 				<p class="eyebrow">ARQUITETURA <span>／</span> 03</p>
-				<h2 id="architecture-title">DOIS PROJETOS.<br />UMA API.</h2>
+				<h2 id="architecture-title">{project.architecture.title.map((line, index) => <>{index > 0 && <br />}{line}</>)}</h2>
 			</header>
-			<div class="architecture-flow">
+			<div class:list={['architecture-flow', { 'architecture-flow--single': !secondLayer }]}>
 				<section class="architecture-node architecture-node--frontend" aria-labelledby="frontend-title">
-					<p class="architecture-node__label">APLICAÇÃO WEB</p>
-					<h3 id="frontend-title">{project.architecture.frontend.title}</h3>
-					<p>{project.architecture.frontend.description}</p>
+					<p class="architecture-node__label">{firstLayer.label}</p>
+					<h3 id="frontend-title">{firstLayer.title}</h3>
+					<p>{firstLayer.description}</p>
 					<ul>
-						{project.architecture.frontend.technologies.map((technology) => <li>{technology}</li>)}
+						{firstLayer.technologies.map((technology) => <li>{technology}</li>)}
 					</ul>
 				</section>
-				<div class="architecture-connector" aria-label="Comunicação HTTP">
-					<span>HTTP</span><span aria-hidden="true">→</span>
-				</div>
-				<section class="architecture-node architecture-node--backend" aria-labelledby="backend-title">
-					<p class="architecture-node__label">API E DADOS</p>
-					<h3 id="backend-title">{project.architecture.backend.title}</h3>
-					<p>{project.architecture.backend.description}</p>
-					<ul>
-						{project.architecture.backend.technologies.map((technology) => <li>{technology}</li>)}
-					</ul>
-				</section>
+				{secondLayer && (
+					<>
+						<div class="architecture-connector" aria-label={`Comunicação por ${project.architecture.connector}`}>
+							<span>{project.architecture.connector}</span><span aria-hidden="true">→</span>
+						</div>
+						<section class="architecture-node architecture-node--backend" aria-labelledby="backend-title">
+							<p class="architecture-node__label">{secondLayer.label}</p>
+							<h3 id="backend-title">{secondLayer.title}</h3>
+							<p>{secondLayer.description}</p>
+							<ul>
+								{secondLayer.technologies.map((technology) => <li>{technology}</li>)}
+							</ul>
+						</section>
+					</>
+				)}
 			</div>
-			<p class="architecture-note">Frontend e backend podem ser desenvolvidos e publicados independentemente.</p>
+			<p class="architecture-note">{project.architecture.note}</p>
 		</section>
 
 		{project.video && (
@@ -97,10 +103,10 @@ const { project } = Astro.props;
 
 		<section class="project-links" aria-labelledby="project-links-title">
 			<header class="section-heading">
-				<p class="eyebrow">RECURSOS <span>／</span> 05</p>
+				<p class="eyebrow">RECURSOS <span>／</span> {linksNumber}</p>
 				<h2 id="project-links-title">CONTINUAR<br />A EXPLORAÇÃO.</h2>
 			</header>
-			<nav class="project-link-list" aria-label="Links do projeto Votus">
+			<nav class="project-link-list" aria-label={`Links do projeto ${project.title}`}>
 				{project.links.map((link) => (
 					<a href={link.href} target="_blank" rel="noreferrer">
 						<span>{link.label}</span><span aria-hidden="true">↗</span>

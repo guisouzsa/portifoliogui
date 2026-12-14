@@ -1,24 +1,66 @@
+---
+const snippets = [
+	{
+		file: 'perfil.ts',
+		lines: ['const dev = {', "  nome: 'Guilherme',", "  papel: 'Full Stack',", "  curso: 'Des. Sistemas',", '};', 'iniciar(dev);'],
+	},
+	{
+		file: 'stack.ts',
+		lines: ['const stack = {', "  front: ['React', 'Next.js'],", "  back: ['Laravel', 'Django'],", "  dados: ['MySQL', 'Supabase'],", '};', 'construir(stack);'],
+	},
+	{
+		file: 'votus.ts',
+		lines: ['const projeto = {', "  nome: 'Votus',", "  evento: 'Ceará Científico',", '  ano: 2026,', '};', 'publicar(projeto);'],
+	},
+];
+
+// Realce simples, feito no build: strings, palavras-chave, funções e números.
+const highlight = (line: string) =>
+	line.replace(/('[^']*')|\b(const)\b|\b(\w+)(?=\()|\b(\d+)\b/g, (match, string, keyword, call, number) => {
+		if (string) return `<i class="tok-s">${string}</i>`;
+		if (keyword) return `<i class="tok-k">${keyword}</i>`;
+		if (call) return `<i class="tok-f">${call}</i>`;
+		if (number) return `<i class="tok-n">${number}</i>`;
+		return match;
+	});
+---
+
 <button
 	type="button"
 	class="artifact-button"
 	data-artifact-button
-	aria-label="Mudar o estado do objeto gráfico"
+	aria-label="Mostrar o próximo ficheiro de código"
 	aria-controls="artifact-state"
-	title="Mudar o estado do objeto"
+	title="Clique para trocar o ficheiro, arraste para girar"
 >
 	<span class="artifact-button__stage" aria-hidden="true">
-		<span class="artifact-shape" data-artifact-shape>
-			<span class="artifact-shape__face artifact-shape__face--one"></span>
-			<span class="artifact-shape__face artifact-shape__face--two"></span>
-			<span class="artifact-shape__face artifact-shape__three"></span>
-			<span class="artifact-shape__center">01</span>
-		</span>
 		<span class="artifact-ring artifact-ring--one"></span>
 		<span class="artifact-ring artifact-ring--two"></span>
 		<span class="artifact-crosshair artifact-crosshair--one"></span>
 		<span class="artifact-crosshair artifact-crosshair--two"></span>
+		<span class="code-stack">
+			<span class="code-panel" data-code-panel>
+				<span class="code-panel__shadow"></span>
+				<span class="code-panel__front">
+					<span class="code-panel__bar" data-code-bar><i></i><i></i><i></i><span class="code-panel__file" data-code-file>{snippets[0].file}</span></span>
+					{snippets.map((snippet, index) => (
+						<span class="code-panel__body" data-code-snippet data-file={snippet.file} hidden={index !== 0}>
+							{snippet.lines.map((line, lineIndex) => (
+								<span class="code-line" data-code-line>
+									<span class="code-line__text" data-code-text>
+										<Fragment set:html={highlight(line)} />
+										{lineIndex === snippet.lines.length - 1 && <b class="code-caret"></b>}
+									</span>
+								</span>
+							))}
+						</span>
+					))}
+				</span>
+				<span class="code-panel__back">GRS<small>// arraste para voltar</small></span>
+			</span>
+		</span>
 	</span>
-	<span class="artifact-button__label">ALTERAR ESTADO <span aria-hidden="true">↗</span></span>
+	<span class="artifact-button__label">PRÓXIMO FICHEIRO <span aria-hidden="true">↗</span></span>
 </button>
 
 <script>
