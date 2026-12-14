@@ -1,43 +1,67 @@
-# Astro Starter Kit: Minimal
+# Portfólio — Guilherme Rodrigues
 
-```sh
-npm create astro@latest -- --template minimal
+Site de portfólio de **Guilherme Rodrigues de Souza** (guisouzsa): apresenta projetos, tecnologias, certificados e um formulário de contato.
+
+Repositório: <https://github.com/guisouzsa/portifoliogui>
+
+## Stack
+
+- [Astro](https://astro.build/) (páginas estáticas)
+- [Tailwind CSS 4](https://tailwindcss.com/) via plugin do Vite
+- [GSAP](https://gsap.com/) para animações e [three](https://threejs.org/) para o elemento 3D
+- Formulário de contato via [Formspree](https://formspree.io/)
+
+## Projetos apresentados
+
+| Projeto | Repositório |
+|---|---|
+| Votus | <https://github.com/NotCrazyDog-hub/votus-general-api> (API) |
+| Medly | <https://github.com/guisouzsa/MEDLY> |
+| JURIS.CODE | <https://github.com/guisouzsa/JURIS.CODE> |
+| BM Digital | <https://bmoreiradigital.com> |
+| Atlas | <https://github.com/guisouzsa/PORTRAITOFALADYONFIRE/tree/feat/atlas/Atlas/atlas> |
+| FitBox | <https://github.com/guisouzsa/fitbox> |
+| Faz Minha Música | <https://github.com/guisouzsa/MusicGenerate> |
+
+## Como rodar
+
+Requisitos: Node.js 20+ e npm.
+
+```bash
+npm install
+cp .env.example .env     # defina PUBLIC_FORMSPREE_ENDPOINT
+npm run dev              # http://localhost:4321
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+| Comando | Ação |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Gera o site estático em `dist/` |
+| `npm run preview` | Serve o build localmente |
 
-## 🚀 Project Structure
+### Variáveis de ambiente
 
-Inside of your Astro project, you'll see the following folders and files:
+| Variável | Descrição |
+|---|---|
+| `PUBLIC_FORMSPREE_ENDPOINT` | URL do formulário no Formspree (`https://formspree.io/f/<id>`) |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+## Estrutura
+
+```
+src/
+  components/   CertificateArchive, ContactForm, OrbitalMark, TechnologyExplorer
+  data/         projects.ts e certificates.ts (conteúdo do site)
+  layouts/      layouts compartilhados
+  pages/        index.astro e projetos/[slug].astro
+  scripts/      scripts de interação (reveal, etc.)
+  styles/       estilos globais
+public/         vídeo de demonstração e certificado em PDF
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Mais detalhes em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Contato
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- LinkedIn: <https://linkedin.com/in/guilherme-rodrigues-9487a4417>
+- Instagram: <https://instagram.com/guilhermesouzsa>
+- GitHub: <https://github.com/guisouzsa>
